@@ -1,26 +1,61 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --ink: #1f2328;
+  --muted: #5b636b;
+  --line: #e3e1dc;
+  --grid: #eeece7;
+  --accent: #c2410c;
+  --accent-soft: #fbe9df;
+  --paper: #f7f6f3;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --font-sans: var(--font-pretendard), "Malgun Gothic", system-ui, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { animation: none !important; transition: none !important; } }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  word-break: keep-all;
+  -webkit-font-smoothing: antialiased;
 }
+
+.grid-paper {
+  background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+.lab { font-size: 13px; letter-spacing: .14em; font-weight: 650; color: var(--muted); text-transform: uppercase; }
+
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+
+/* 블로그 본문 */
+.prose-ko { font-size: 17.5px; line-height: 1.8; color: #23282d; }
+.prose-ko h2 { font-size: 26px; line-height: 1.35; font-weight: 760; letter-spacing: -.02em; color: var(--ink); margin: 2.4em 0 .7em; }
+.prose-ko h3 { font-size: 21px; font-weight: 720; margin: 2em 0 .6em; color: var(--ink); }
+.prose-ko p { margin: 0 0 1.25em; }
+.prose-ko a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+.prose-ko ul, .prose-ko ol { margin: 0 0 1.25em; padding-left: 1.4em; }
+.prose-ko ul { list-style: disc; } .prose-ko ol { list-style: decimal; }
+.prose-ko li { margin: .35em 0; }
+.prose-ko blockquote { margin: 1.6em 0; padding: .2em 0 .2em 1.1em; border-left: 3px solid var(--accent); color: var(--muted); }
+.prose-ko img { display: block; width: 100%; height: auto; border: 1px solid var(--ink); background: #fff; margin: 2em 0 .6em; }
+.prose-ko p:has(> img) { margin: 0; }
+.prose-ko em { color: var(--muted); font-style: normal; font-size: 15px; }
+.prose-ko p:has(> em:only-child) { margin-bottom: 2em; }
+.prose-ko code { font-size: .9em; background: #f1f3f5; padding: .1em .35em; border-radius: 4px; }
+.prose-ko pre { overflow-x: auto; background: #14171a; color: #f1f3f5; padding: 16px 18px; border-radius: 8px; margin: 1.6em 0; }
+.prose-ko pre code { background: none; padding: 0; }
+.prose-ko table { display: block; overflow-x: auto; border-collapse: collapse; margin: 1.6em 0; font-size: 15.5px; }
+.prose-ko th, .prose-ko td { border-bottom: 1px solid var(--line); padding: 8px 12px; text-align: left; }
+.prose-ko th { border-bottom: 2px solid var(--ink); font-weight: 700; }

@@ -1,0 +1,66 @@
+{
+  "name": "한정민",
+  "role": "자작 전기차 전장 · 피지컬 AI",
+  "headline": "자작 전기차 전장과 피지컬 AI 프로젝트",
+  "intro": "피지컬 AI에서 배운 걸 바탕으로 자작차에 자율주행 기능을 구현하고 싶습니다.",
+  "school": "전주대학교 기계자동차공학과",
+  "links": [
+    { "label": "GitHub", "href": "https://github.com/Tanmat02" },
+    { "label": "활동 기록", "href": "https://tanmat02.github.io" }
+  ],
+  "projects": [
+    {
+      "slug": "ev-electrical",
+      "group": "자작 전기차",
+      "title": "전장 구성과 배선 점검",
+      "role": "학과 자작자동차 팀 · 전장팀장",
+      "period": "2026.05 – 진행 중",
+      "summary": "제작 기간과 예산에 맞춰 부품을 골랐습니다. 직접 배선하며 전압을 확인하고 있습니다.",
+      "metrics": [
+        { "value": "약 80종", "label": "확정한 부품" },
+        { "value": "68가닥", "label": "배선 작업 범위" }
+      ],
+      "image": "/images/projects/ev-layout.png",
+      "imageAlt": "자작 전기차 전장 부품 3D 배치",
+      "post": "ev-minimum-electrical"
+    },
+    {
+      "slug": "avas",
+      "group": "가상주행음 장치",
+      "title": "모터에서 속도 신호 찾기",
+      "role": "학과 캡스톤 · 개인 주제, 측정과 제작은 팀원과 공동",
+      "period": "2026.03 – 06",
+      "summary": "기존 신호가 속도에 맞춰 변하지 않아, 팀원과 모터 Hall 신호를 측정했습니다.",
+      "metrics": [
+        { "value": "7.28 V", "label": "보호회로 적용 전 최대" },
+        { "value": "3.28 V", "label": "보호회로 적용 후 최대" }
+      ],
+      "image": "/images/projects/avas-protected.jpg",
+      "imageAlt": "보호회로 적용 후 Hall 신호 파형",
+      "post": "avas-hall-signal"
+    },
+    {
+      "slug": "nd3",
+      "group": "ND3 무인선",
+      "title": "경로 추종과 회피 시험",
+      "role": "피지컬 AI 교육과정 · 기획·시나리오·판정",
+      "period": "2026.07",
+      "summary": "해류가 있는 환경에서 경로를 따라가는지 시험했습니다. 움직이는 배를 피한 뒤 새 경로를 찾지 못한 경우도 있었습니다.",
+      "metrics": [
+        { "value": "27/27", "label": "오프라인 재생 검증" },
+        { "value": "11/12", "label": "동적 회피 반복 통과" }
+      ],
+      "image": "/images/projects/nd3-run.png",
+      "imageAlt": "오프라인 재생 대표 실행 결과",
+      "post": null
+    }
+  ],
+  "education": [
+    { "title": "전주대학교 기계자동차공학과", "lines": ["복수전공 축구학과", "2027년 2월 졸업 예정", "평점 4.37 / 4.5 (2026년 1학기까지)", "성적우수 6회"] },
+    { "title": "피지컬 AI ND1·ND3", "lines": ["교육과정 총 192시간", "Gazebo와 RViz 교육 실습", "학과 캡스톤에서 멀티미터와 오실로스코프로 신호 측정"] }
+  ],
+  "next": {
+    "title": "다음 시험: 자작 전기차 GPS 경로 추종",
+    "text": "ND3에서 했던 반복 시험을 자작차 프로젝트에도 써 보고 싶습니다. 먼저 시뮬레이션에서 GPS 경로 추종 코드를 직접 짜고, 같은 코스에서 경로를 벗어난 거리와 정지 동작을 확인할 계획입니다."
+  }
+}

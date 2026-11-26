@@ -1,36 +1,59 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 한정민 커리어 홈페이지
 
-## Getting Started
+Next.js(App Router) + Tailwind CSS + Markdown 블로그. 멘토 키트의 `career-homepage` 스킬로 만들었다.
 
-First, run the development server:
+## 실행
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev        # http://localhost:3000
+npm run build      # 배포 전 확인 (초안은 제외되고 빌드됨)
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+로컬에서 초안 글까지 보려면 `.env.development.local`에 `SHOW_DRAFTS=1`을 둔다(이 파일은 Git에 올라가지 않는다). 배포 빌드에서는 초안이 항상 숨겨진다.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## 글 추가
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+1. `content/blog/새-주소.md`를 만든다. 파일 이름이 주소가 된다(영문 소문자·숫자·하이픈).
+2. 맨 위에 제목·날짜·요약을 적는다.
 
-## Learn More
+   ```yaml
+   ---
+   title: "글 제목"
+   date: "2026-11-27"
+   description: "목록에 보일 한두 줄 요약"
+   author: "한정민"
+   category: "프로젝트 회고"
+   tags: ["태그"]
+   draft: true
+   ---
+   ```
 
-To learn more about Next.js, take a look at the following resources:
+3. 그림은 `public/images/blog/새-주소/그림.jpg`에 넣고 본문에서 `![설명](/images/blog/새-주소/그림.jpg)`로 쓴다. 그 아래 줄에 `*그림 1. 설명*`을 쓰면 캡션이 된다.
+4. 미리보기로 확인한 뒤 공개할 때 `draft: false`로 바꾸고 다시 배포한다.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## 내용 수정
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- 소개·프로젝트·학력: `content/profile/profile.json`
+- 프로젝트 그림: `public/images/projects/`
+- 색과 글꼴: `src/app/globals.css` (강조색 `--accent`)
 
-## Deploy on Vercel
+## 페이지 검증 (임시 글)
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+글이 한 페이지(9개)보다 많을 때를 확인하려면, 저장소 밖 임시 폴더에 가짜 글을 만들고 그 폴더를 지정해 실행한다. 가짜 글은 커밋하지 않는다.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```bash
+BLOG_CONTENT_DIR=/임시/폴더 npm run dev
+```
+
+2026-11-27 가짜 글 23개로 확인한 것: 첫 화면 9개 → 자동으로 2·3페이지(총 23개, 중복 없음), 실패 시 "다시 시도", `/blog/page/1` → `/blog` 이동, 없는 페이지 404, 글을 읽고 뒤로가기 하면 불러온 글과 스크롤 위치 유지.
+
+## 배포 (Vercel)
+
+1. 이 폴더를 GitHub 저장소로 올린다.
+2. vercel.com에서 로그인 후 저장소를 가져온다(Framework: Next.js 자동 인식).
+3. 환경 변수 `NEXT_PUBLIC_SITE_URL`에 실제 주소(예: `https://xxx.vercel.app`)를 넣고 다시 배포한다. sitemap·canonical이 이 주소를 쓴다.
+
+## 글꼴
+
+Pretendard Variable (`src/fonts/`, SIL Open Font License, `LICENSE.txt` 동봉).
