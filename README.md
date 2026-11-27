@@ -52,7 +52,7 @@ BLOG_CONTENT_DIR=/임시/폴더 npm run dev
 
 1. 이 폴더를 GitHub 저장소로 올린다.
 2. vercel.com에서 로그인 후 저장소를 가져온다(Framework: Next.js 자동 인식).
-3. 환경 변수 `NEXT_PUBLIC_SITE_URL`에 실제 주소(예: `https://xxx.vercel.app`)를 넣고 다시 배포한다. sitemap·canonical이 이 주소를 쓴다.
+3. 주소는 Vercel 운영 주소(`VERCEL_PROJECT_PRODUCTION_URL`)를 자동으로 쓴다. 따로 도메인을 붙이면 `NEXT_PUBLIC_SITE_URL`에 그 주소를 넣는다. sitemap·canonical이 이 주소를 쓴다.
 
 ## 글꼴
 

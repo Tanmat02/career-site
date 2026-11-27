@@ -1,5 +1,6 @@
-// 사이트 공통 설정. 실제 배포 주소가 정해지면 NEXT_PUBLIC_SITE_URL 환경변수로 넣는다.
-export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000").replace(/\/$/, "");
+// 사이트 공통 설정. 주소 우선순위: NEXT_PUBLIC_SITE_URL → Vercel 운영 주소(자동) → 로컬.
+const vercelProd = process.env.VERCEL_PROJECT_PRODUCTION_URL;
+export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || (vercelProd ? `https://${vercelProd}` : "http://localhost:3000")).replace(/\/$/, "");
 export const SITE_NAME = "한정민";
 export const SITE_TIMEZONE = "Asia/Seoul";
 export const PAGE_SIZE = Number(process.env.BLOG_PAGE_SIZE ?? 9) || 9;
