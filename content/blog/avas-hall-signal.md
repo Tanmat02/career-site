@@ -5,6 +5,8 @@ description: "가상주행음 장치를 만들다 컨트롤러 속도 신호를 
 author: "한정민"
 category: "프로젝트 회고"
 tags: ["가상주행음", "측정", "보호회로", "ESP32"]
+ogTitle: "가상주행음 장치의 속도 신호 찾기"
+ogImage: "/images/og/avas-hall-signal.jpg"
 draft: false
 ---
 

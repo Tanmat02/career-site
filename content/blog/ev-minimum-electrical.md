@@ -5,6 +5,8 @@ description: "자작 전기차 전장을 맡아 예산과 일정 안에서 고�
 author: "한정민"
 category: "프로젝트 회고"
 tags: ["자작 전기차", "전장 설계", "규정", "안전 회로"]
+ogTitle: "자작 전기차 전장 부품 9가지를 미룬 이유"
+ogImage: "/images/og/ev-minimum-electrical.jpg"
 draft: false
 ---
 

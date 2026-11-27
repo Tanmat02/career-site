@@ -2,11 +2,14 @@ import type { Metadata } from "next";
 import { getPage } from "@/lib/posts";
 import ArchiveView from "@/components/blog/archive-view";
 
-export const metadata: Metadata = {
-  title: "블로그",
-  description: "프로젝트를 하며 판단하고 측정하고 배운 것을 기록합니다.",
-  alternates: { canonical: "/blog" },
-};
+import { BLOG_DESCRIPTION, BLOG_IMAGE, BLOG_TITLE, pageMetadata } from "@/lib/seo";
+
+export const metadata: Metadata = pageMetadata({
+  title: BLOG_TITLE,
+  description: BLOG_DESCRIPTION,
+  path: "/blog",
+  image: BLOG_IMAGE,
+});
 
 export default function BlogIndex() {
   return <ArchiveView data={getPage(1)!} />;

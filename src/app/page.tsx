@@ -1,8 +1,18 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { PROFILE } from "@/lib/profile";
 import { getPublicPosts, formatDate } from "@/lib/posts";
 import SectionNav from "@/components/section-nav";
+import { HOME_DESCRIPTION, HOME_IMAGE, HOME_TITLE, pageMetadata } from "@/lib/seo";
+import { SITE_NAME, SITE_URL } from "@/lib/site";
+
+export const metadata: Metadata = {
+  ...pageMetadata({ title: HOME_TITLE, description: HOME_DESCRIPTION, path: "/", image: HOME_IMAGE }),
+  title: { absolute: HOME_TITLE },
+};
+
+const website = { "@context": "https://schema.org", "@type": "WebSite", name: SITE_NAME, url: `${SITE_URL}/` };
 
 function SecTitle({ children }: { children: React.ReactNode }) {
   return <h2 className="mb-6 text-[13px] font-bold tracking-[.14em] text-[#8a929a] lg:sr-only">{children}</h2>;
@@ -13,6 +23,7 @@ export default function Home() {
   const posts = getPublicPosts().slice(0, 5);
   return (
     <div className="mx-auto max-w-6xl px-6 lg:grid lg:grid-cols-[400px_1fr] lg:gap-20 lg:px-12">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(website).replace(/</g, "\\u003c") }} />
       {/* 왼쪽 고정 소개 */}
       <header className="pt-16 lg:sticky lg:top-0 lg:flex lg:h-screen lg:flex-col lg:justify-between lg:py-20">
         <div>

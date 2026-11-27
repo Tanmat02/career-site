@@ -33,10 +33,12 @@ const Front = z
     tags: z.array(z.string()).default([]),
     draft: z.boolean(),
     thumbnail: localPath.optional(),
+    ogTitle: z.string().trim().min(1).optional(),
+    ogImage: z.string().regex(/^\/images\/og\/[a-z0-9-]+\.jpg$/).optional(),
   })
   .refine((f) => !f.updated || f.updated >= f.date, { message: "updated는 date 이후여야 합니다" });
 
-export type Post = PostSummary & { author: string; body: string };
+export type Post = PostSummary & { author: string; body: string; ogTitle?: string; ogImage?: string; representativeImage?: string };
 
 function todayInSeoul(): string {
   return new Intl.DateTimeFormat("en-CA", { timeZone: SITE_TIMEZONE, year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
@@ -59,13 +61,18 @@ function loadAll(): Post[] {
     const parsed = Front.safeParse(data);
     if (!parsed.success) throw new Error(`[blog] ${file} frontmatter 오류: ${parsed.error.issues.map((i) => `${i.path.join(".")} ${i.message}`).join("; ")}`);
     if (!content.trim()) throw new Error(`[blog] ${file} 본문이 비어 있습니다`);
+    let representativeImage: string | undefined;
     for (const m of content.matchAll(/!\[[^\]]*\]\(([^)\s]+)/g)) {
       const src = m[1];
       if (!src.startsWith(`/images/blog/${slug}/`)) throw new Error(`[blog] ${file} 이미지 경로는 /images/blog/${slug}/ 아래여야 합니다: ${src}`);
       if (!fs.existsSync(/*turbopackIgnore: true*/ path.join(process.cwd(), "public", src))) throw new Error(`[blog] ${file} 이미지 파일이 없습니다: ${src}`);
+      representativeImage ??= src;
     }
     const f = parsed.data;
-    return { slug, title: f.title, date: f.date, updated: f.updated, description: f.description, category: f.category, tags: f.tags, thumbnail: f.thumbnail, draft: f.draft, author: f.author, body: content };
+    if (f.ogImage && !fs.existsSync(/*turbopackIgnore: true*/ path.join(process.cwd(), "public", f.ogImage))) {
+      throw new Error(`[blog] ${file} 공유 이미지 파일이 없습니다: ${f.ogImage}`);
+    }
+    return { slug, ...f, representativeImage: f.thumbnail ?? representativeImage, body: content };
   });
   cache = posts;
   return posts;

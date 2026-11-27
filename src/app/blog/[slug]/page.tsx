@@ -3,7 +3,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getPost, getPublicPosts, formatDate } from "@/lib/posts";
 import ArticleBody from "@/components/blog/article-body";
-import { SITE_URL } from "@/lib/site";
+import { SITE_NAME, SITE_URL } from "@/lib/site";
+import { BLOG_IMAGE, blogShareImage, pageMetadata } from "@/lib/seo";
 
 export const dynamicParams = false;
 
@@ -15,11 +16,22 @@ export async function generateMetadata(props: PageProps<"/blog/[slug]">): Promis
   const { slug } = await props.params;
   const post = getPost(slug);
   if (!post) return {};
-  return {
-    title: post.title,
+  const title = post.ogTitle ?? post.title;
+  const meta = pageMetadata({
+    title,
     description: post.description,
-    alternates: { canonical: `/blog/${post.slug}` },
-    openGraph: { type: "article", title: post.title, description: post.description, publishedTime: post.date, modifiedTime: post.updated, authors: [post.author] },
+    path: `/blog/${post.slug}`,
+    image: post.ogImage ? blogShareImage(post.ogImage, `${SITE_NAME}의 프로젝트 기록 · ${title}`) : BLOG_IMAGE,
+  });
+  return {
+    ...meta,
+    openGraph: {
+      ...meta.openGraph,
+      type: "article",
+      publishedTime: post.date,
+      modifiedTime: post.updated,
+      tags: post.tags,
+    },
     ...(post.draft ? { robots: { index: false, follow: false } } : {}),
   };
 }
@@ -28,6 +40,7 @@ export default async function PostPage(props: PageProps<"/blog/[slug]">) {
   const { slug } = await props.params;
   const post = getPost(slug);
   if (!post) notFound();
+  const url = `${SITE_URL}/blog/${post.slug}`;
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "BlogPosting",
@@ -35,8 +48,11 @@ export default async function PostPage(props: PageProps<"/blog/[slug]">) {
     description: post.description,
     datePublished: post.date,
     ...(post.updated ? { dateModified: post.updated } : {}),
-    author: { "@type": "Person", name: post.author },
-    url: `${SITE_URL}/blog/${post.slug}`,
+    author: { "@type": "Person", name: post.author, ...(post.author === SITE_NAME ? { url: `${SITE_URL}/` } : {}) },
+    inLanguage: "ko",
+    url,
+    mainEntityOfPage: { "@type": "WebPage", "@id": url },
+    ...(post.representativeImage ? { image: [new URL(post.representativeImage, SITE_URL).href] } : {}),
   };
   return (
     <article className="mx-auto max-w-[720px] px-5 pt-14">

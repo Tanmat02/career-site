@@ -5,6 +5,8 @@ description: "모르는 분야를 AI와 함께 배울 때 한 AI의 답을 믿�
 author: "한정민"
 category: "일하는 방식"
 tags: ["AI 활용", "교차 검토", "학습"]
+ogTitle: "AI 답변을 실제 측정으로 확인한 방법"
+ogImage: "/images/og/learning-with-ai.jpg"
 draft: false
 ---
 

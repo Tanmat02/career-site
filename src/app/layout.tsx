@@ -4,6 +4,7 @@ import "./globals.css";
 import SiteHeader from "@/components/site-header";
 import SiteFooter from "@/components/site-footer";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
+import { HOME_DESCRIPTION, HOME_TITLE } from "@/lib/seo";
 
 const pretendard = localFont({
   src: "../fonts/PretendardVariable.woff2",
@@ -14,9 +15,8 @@ const pretendard = localFont({
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: { default: `${SITE_NAME} | 자작 전기차 전장과 피지컬 AI`, template: `%s | ${SITE_NAME}` },
-  description: "자작 전기차 전장 설계, 가상주행음 장치 측정, 피지컬 AI 시뮬레이션 프로젝트와 블로그",
-  openGraph: { type: "website", locale: "ko_KR", siteName: SITE_NAME },
+  title: { default: HOME_TITLE, template: `%s | ${SITE_NAME}` },
+  description: HOME_DESCRIPTION,
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

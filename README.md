@@ -32,6 +32,12 @@ npm run build      # 배포 전 확인 (초안은 제외되고 빌드됨)
 3. 그림은 `public/images/blog/새-주소/그림.jpg`에 넣고 본문에서 `![설명](/images/blog/새-주소/그림.jpg)`로 쓴다. 그 아래 줄에 `*그림 1. 설명*`을 쓰면 캡션이 된다.
 4. 미리보기로 확인한 뒤 공개할 때 `draft: false`로 바꾸고 다시 배포한다.
 
+## 검색과 링크 공유
+
+- 글의 검색·공유 제목을 따로 정할 때는 frontmatter에 `ogTitle`을 추가한다. 생략하면 글 제목을 사용한다.
+- 글 전용 카드는 1200×630 JPEG로 만들어 `public/images/og/`에 두고, frontmatter에 `ogImage: "/images/og/글-주소.jpg"`를 지정한다. 생략하면 블로그 공통 카드가 표시된다.
+- 홈·목록·글의 대표 주소는 실제 운영 주소를 기준으로 한다. 글의 검색용 구조화 데이터에는 본문 대표 이미지를 사용한다.
+
 ## 내용 수정
 
 - 소개·프로젝트·학력: `content/profile/profile.json`
